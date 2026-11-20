@@ -27,6 +27,7 @@ export const ORDERS: OrderDef[] = [
   { tvdb: 'alttwo', plexId: 'tvdbAltTwo', tag: 'Alternate 2' },
 ];
 
+const STANDARD = new Set(['official', 'dvd', 'absolute']);
 const BY_TVDB = new Map(ORDERS.map((o) => [o.tvdb, o]));
 const BY_PLEX = new Map(ORDERS.map((o) => [o.plexId.toLowerCase(), o]));
 
@@ -70,9 +71,11 @@ export function seasonTypesFor(series: TvdbSeriesExtended): SeasonType[] {
   }
 
   return ORDERS.filter((o) => present.has(o.tvdb)).map((o) => {
-    // TVDB names alternate orders, e.g. "Netflix"; show that when present.
-    const alt = present.get(o.tvdb)?.alternateName;
-    const label = alt ? alt : o.tag;
+    // TVDB names alternate-type orders (e.g. "Netflix"); show that name for
+    // those only. Standard orders get our labels, even though TVDB also gives
+    // them names like "Aired Order", so the list stays consistent.
+    const alt = STANDARD.has(o.tvdb) ? undefined : present.get(o.tvdb)?.alternateName;
+    const label = alt || o.tag;
     return { id: o.plexId, source: 'tvdb', tag: label, title: `TheTVDB (${label})` };
   });
 }

@@ -68,7 +68,7 @@ export const SERIES: TvdbSeriesExtended = {
     { image: 'https://a/s1-poster.jpg', type: 7, language: 'eng', score: 1, seasonId: 501 },
   ],
   seasonTypes: [
-    { id: 1, type: 'official', name: 'Aired Order' },
+    { id: 1, type: 'official', name: 'Aired Order', alternateName: 'Aired Order' }, // real TVDB does this (seen on Firefly)
     { id: 2, type: 'dvd', name: 'DVD Order' },
     { id: 3, type: 'absolute', name: 'Absolute Order' },
     { id: 4, type: 'alternate', name: 'Alternate Order', alternateName: 'Netflix' },

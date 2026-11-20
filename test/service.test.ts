@@ -97,7 +97,9 @@ describe('metadata by ratingKey', () => {
     expect(show.thumb).toBe('https://a/poster-eng.jpg'); // language beats higher score
     expect(show.Guid!.map((g) => g.id)).toEqual(['tvdb://1000', 'imdb://tt1234567', 'tmdb://5555']);
     expect(show.SeasonType!.map((t) => t.id)).toEqual(['tvdbAiring', 'tvdbDvd', 'tvdbAbsolute', 'tvdbAlternate']);
-    expect(show.SeasonType!.find((t) => t.id === 'tvdbAlternate')!.title).toBe('TheTVDB (Netflix)');
+    expect(show.SeasonType!.map((t) => t.title)).toEqual([
+      'TheTVDB (Aired)', 'TheTVDB (DVD)', 'TheTVDB (Absolute)', 'TheTVDB (Netflix)',
+    ]);
     expect(show.Role!.map((r) => r.tag)).toEqual(['Alice Actor', 'Bob Actor']);
     expect(show.Network!.map((n) => n.tag)).toEqual(['NBC', 'Peacock']);
     expect(show.duration).toBe(22 * 60 * 1000);
