@@ -11,8 +11,13 @@ import { logger } from './util/logger';
 export function createApp(service: ProviderService): Application {
   const app = express();
 
-  app.use((req, _res, next) => {
-    logger.info(`${req.method} ${req.originalUrl}`);
+  // One line per request, written when the response finishes, so the status
+  // code (200 / 404 / 500) and time taken are visible.
+  app.use((req, res, next) => {
+    const started = Date.now();
+    res.on('finish', () => {
+      logger.info(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - started} ms)`);
+    });
     next();
   });
   app.use(express.json());
