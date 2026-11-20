@@ -8,7 +8,7 @@ const app = createApp(new ProviderService(makeFakeTvdb()));
 test('GET /tv returns the provider definition', async () => {
   const res = await request(app).get('/tv');
   expect(res.status).toBe(200);
-  expect(res.body.MediaProvider.identifier).toBe('tv.plex.agents.custom.tvdb.tv');
+  expect(res.body.MediaProvider.identifier).toBe('tv.plex.agents.custom.ackthbpt.tvdb');
   expect(res.body.MediaProvider.Types.map((t: { type: number }) => t.type)).toEqual([2, 3, 4]);
 });
 

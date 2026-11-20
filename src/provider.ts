@@ -4,7 +4,7 @@
 import { MediaProvider, MediaProviderResponse, MetadataType, FeatureType } from './models/MediaProvider';
 
 /** Must start with "tv.plex.agents.custom." per Plex's spec. */
-export const PROVIDER_ID = 'tv.plex.agents.custom.tvdb.tv';
+export const PROVIDER_ID = 'tv.plex.agents.custom.ackthbpt.tvdb';
 export const PROVIDER_TITLE = 'TheTVDB (self-hosted)';
 export const PROVIDER_VERSION = '0.1.0';
 export const BASE_PATH = '/tv';
