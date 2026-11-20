@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
     "test": "jest",
-    "smoke": "ts-node scripts/smoke.ts"
+    "smoke": "ts-node scripts/smoke.ts",
+    "raw": "ts-node scripts/raw.ts"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
