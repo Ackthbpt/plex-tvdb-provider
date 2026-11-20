@@ -114,18 +114,34 @@ src/
   models/          Plex metadata types (from Plex's spec / example provider)
 test/              offline tests with a fake TVDB
 scripts/smoke.ts   live check against real TVDB
+scripts/raw.ts     print a raw TVDB API response (debugging)
 docs/plex-spec/    Plex's provider spec docs
 ```
 
+## Using it alongside Plex NFO Series
+
+Tested setup: a Metadata Agent with **Plex NFO Series** as primary and this
+provider added under it (remember to click **+** when adding it). Plex merges
+field by field: anything in the `.nfo` wins, and this provider fills what the
+NFO lacks.
+
+**Episode credits need a per-episode refresh.** During a normal scan Plex
+takes episodes from the season listing, which deliberately carries no credits
+(credits cost one extra TVDB request per episode). Guest stars, directors and
+writers from TVDB appear only after refreshing an individual episode. This
+was a deliberate choice to keep TVDB request volume low.
+
+**TVDB often has no guest-star character names.** Verified on Firefly: the
+`name` field is null for every guest star, on TVDB's site as well as the API.
+NFOs written by tinyMediaManager (which pulls from TMDB) usually have them.
+
 ## Known gaps / unverified
 
-- Not yet run against live TVDB or a real PMS. Assumptions to confirm first:
-  - TVDB's `/series/{id}/episodes/{type}` returns `seasonNumber`/`number`
-    as positions *in that ordering* (this is how the code reads them).
-  - The translated episode-list endpoint (`.../{type}/{lang}`) returns an
-    `episodes` array. The spec doesn't say so; if it doesn't, the code falls
-    back to the untranslated list.
-  - Artwork types are matched by name ("Poster", "Background", "ClearLogo").
+- Verified live (PMS 1.43.5, Firefly): ordering positions per season type,
+  translated episode lists, matching, NFO + provider merging.
+- Not yet verified: absolute-numbered (anime) filenames, alternate/regional
+  orderings, artwork type matching by name ("Poster", "Background",
+  "ClearLogo").
 - Ratings (TVDB has no user-rating score in v4), collections, `Similar`, and
   response customization (`includeFields` etc.) are not implemented.
 
