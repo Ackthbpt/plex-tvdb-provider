@@ -16,6 +16,8 @@ export function createApp(service: ProviderService): Application {
   app.use((req, res, next) => {
     const started = Date.now();
     res.on('finish', () => {
+      // Docker's healthcheck polls /health every minute; keep it out of the log.
+      if (req.path === '/health') return;
       logger.info(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - started} ms)`);
     });
     next();
