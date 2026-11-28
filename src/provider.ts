@@ -1,7 +1,7 @@
 /**
  * The provider definition Plex reads from GET /tv.
  */
-import { MediaProvider, MediaProviderResponse, MetadataType, FeatureType } from './models/MediaProvider';
+import { MediaProvider, MediaProviderResponse, MetadataType, FeatureType } from './plex';
 
 /** Must start with "tv.plex.agents.custom." per Plex's spec. */
 export const PROVIDER_ID = 'tv.plex.agents.custom.ackthbpt.tvdb';

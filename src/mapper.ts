@@ -11,7 +11,7 @@ import {
   Image,
   Person,
   Guid,
-} from './models/Metadata';
+} from './plex';
 import {
   TvdbSeriesExtended,
   TvdbEpisode,

@@ -12,7 +12,7 @@
  * is a different episode in DVD order than in aired order.
  */
 import { PROVIDER_ID, PATHS } from './provider';
-import { MetadataTypeString } from './models/Metadata';
+import { MetadataTypeString } from './plex';
 
 export type ParsedKey =
   | { type: 'show'; seriesId: number }

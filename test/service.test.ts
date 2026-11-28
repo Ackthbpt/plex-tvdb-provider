@@ -1,6 +1,6 @@
 import { ProviderService, findByIndex } from '../src/service';
 import { makeFakeTvdb, SERIES_ID, EPISODES } from './fixtures/fakeTvdb';
-import { EpisodeMetadata, SeasonMetadata, ShowMetadata } from '../src/models/Metadata';
+import { EpisodeMetadata, SeasonMetadata, ShowMetadata } from '../src/plex';
 
 const US = { plexLanguage: 'en-US', plexCountry: 'US' };
 

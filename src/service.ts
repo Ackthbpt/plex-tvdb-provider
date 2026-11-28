@@ -4,7 +4,7 @@
  */
 import { TvdbApi } from './tvdb/TvdbClient';
 import { TvdbEpisode, TvdbSeriesExtended } from './tvdb/types';
-import { MetadataResponse, Metadata } from './models/Metadata';
+import { MetadataResponse, Metadata } from './plex';
 import { PROVIDER_ID } from './provider';
 import { parseKey } from './ids';
 import { resolveOrder, isKnownTvdbOrder } from './orders';
@@ -19,7 +19,7 @@ import {
   pickTranslation,
 } from './mapper';
 
-/** Body of POST /library/metadata/matches (see docs/plex-spec/API Endpoints.md). */
+/** Body of POST /library/metadata/matches (see Plex's Metadata Providers docs). */
 export interface MatchRequest {
   type: number; // 2 = show, 3 = season, 4 = episode
   title?: string;

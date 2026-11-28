@@ -33,16 +33,16 @@ The provider URL to give Plex is `http://<host>:3000/tv`.
 
 ## Adding it to Plex
 
-Plex documents the provider API (copied into `docs/plex-spec/`), but this repo
-has **not** verified the exact PMS settings screens for registering a
-provider. Follow Plex's announcement thread / developer docs for the current
-steps:
+Tested on PMS 1.43.5:
 
-- https://forums.plex.tv/t/announcement-custom-metadata-providers/934384
-- https://developer.plex.tv (Metadata Providers section)
+1. Settings → Metadata Agents → **Add Provider**, URL `http://<host>:3000/tv`.
+2. **Add Agent**, choose the primary provider, then add this provider under it
+   and click **+** (it isn't saved without that).
+3. Library → Edit → Advanced → **Agent**: pick the new agent.
 
-In short: register the provider URL in PMS, build an agent from it, and set
-your TV library (or individual shows) to use that agent.
+Provider API reference: Plex's Metadata Providers developer documentation
+(https://developer.plex.tv) and announcement thread
+(https://forums.plex.tv/t/announcement-custom-metadata-providers/934384).
 
 ## Episode orderings
 
@@ -111,11 +111,10 @@ src/
   provider.ts      provider definition (GET /tv)
   tvdb/            TVDB client + response types
   util/            cache, throttle, logger, language mapping
-  models/          Plex metadata types (from Plex's spec / example provider)
+  plex.ts          types for the JSON sent to Plex
 test/              offline tests with a fake TVDB
 scripts/smoke.ts   live check against real TVDB
 scripts/raw.ts     print a raw TVDB API response (debugging)
-docs/plex-spec/    Plex's provider spec docs
 ```
 
 ## Using it alongside Plex NFO Series
@@ -145,8 +144,9 @@ NFOs written by tinyMediaManager (which pulls from TMDB) usually have them.
 - Ratings (TVDB has no user-rating score in v4), collections, `Similar`, and
   response customization (`includeFields` etc.) are not implemented.
 
-## Notes on the Plex example
+## License
 
-The `src/models/` types and `docs/plex-spec/` are taken from Plex's
-`plexinc/tmdb-example-provider`, which had no LICENSE file when copied.
-Fine for personal use; check with Plex before publishing this repo publicly.
+MIT. See [LICENSE](LICENSE).
+
+This project is not affiliated with Plex or TheTVDB. You need your own TVDB
+API key (and subscriber PIN, for user-supported keys) to run it.

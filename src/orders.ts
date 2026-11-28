@@ -8,7 +8,7 @@
  * to us as the `episodeOrder` query parameter. The ids for aired/DVD/absolute
  * follow the examples in Plex's own spec (tvdbAiring, tvdbDvd, tvdbAbsolute).
  */
-import { SeasonType } from './models/Metadata';
+import { SeasonType } from './plex';
 import { TvdbSeasonType, TvdbSeriesExtended } from './tvdb/types';
 
 interface OrderDef {

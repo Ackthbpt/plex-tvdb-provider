@@ -14,7 +14,7 @@ import { config, validateConfig } from '../src/config';
 import { TvdbClient } from '../src/tvdb/TvdbClient';
 import { ProviderService } from '../src/service';
 import { ORDERS } from '../src/orders';
-import { ShowMetadata } from '../src/models/Metadata';
+import { ShowMetadata } from '../src/plex';
 
 async function main() {
   validateConfig();
